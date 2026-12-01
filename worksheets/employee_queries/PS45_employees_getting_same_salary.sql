@@ -1,0 +1,3 @@
+--45. List the details of employees who are getting same salary.
+
+SELECT * FROM EMPLOYEE WHERE SALARY IN (SELECT SALARY FROM EMPLOYEE GROUP BY SALARY HAVING COUNT(*)>1) ORDER BY SALARY;

@@ -1,0 +1,5 @@
+--8) Display all the cities of the employees.
+
+SELECT City FROM EMPTABLE;
+SELECT DISTINCT City FROM EMPTABLE;
+SELECT DISTINCT City FROM EMPTABLE WHERE (City IS NOT NULL);

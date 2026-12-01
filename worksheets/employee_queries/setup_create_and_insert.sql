@@ -1,0 +1,77 @@
+--Create an employee table with attributes employee number, first name, 
+--last name, and designation, manager ID as MGR, date of birth, hire date, 
+--salary and commission. Enforce the following constraints on employee table: 
+--Employee number is primary key, first and last names should not be null, 
+--Manager number will be the foreign key which refers primary of this table; 
+--date of birth must be less than or equal to 1980; 
+--Salary is less than Rs.1, 00,000/- and greater than Rs.20, 000/-.
+
+CREATE TABLE employee 
+(
+    employee_number NUMBER,
+    first_name VARCHAR(10) NOT NULL,
+    last_name VARCHAR(10) NOT NULL,
+    designation VARCHAR(20),
+    MGR NUMBER,
+    date_of_birth DATE,
+    hire_date DATE,
+    salary NUMBER,
+    commission NUMBER,
+    
+    CONSTRAINT empid_pk PRIMARY KEY(employee_number),
+--    CONSTRAINT fname_nn NOT NULL(first_name),
+--    CONSTRAINT lname_nn NOT NULL(last_name),
+--    CONSTRAINT mgr_fk FOREIGN KEY(MGR) REFERENCES(employee(employee_number)),
+    CONSTRAINT dob_check CHECK ((EXTRACT(YEAR FROM date_of_birth)) <= 1980),
+    CONSTRAINT sal_check CHECK (salary BETWEEN 20000 AND 100000)
+    
+);
+
+--DELETE FROM employee;
+
+ALTER TABLE employee ADD CONSTRAINT mgr_fk FOREIGN KEY(MGR) REFERENCES employee(employee_number);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (101.0, 'Janson', 'Hass', 'President', NULL, to_date('12/9/1973', 'DD-MM-YYYY'), to_date('12/1/2003', 'DD-MM-YYYY'), 87500.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (110.0, 'James', 'Thompson', 'Manager', 101.0, to_date('6/1/1973', 'DD-MM-YYYY'), to_date('25/02/2008', 'DD-MM-YYYY'), 52950.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (115.0, 'Celia', 'Geyer', 'Manager', 101.0, to_date('7/9/1972', 'DD-MM-YYYY'), to_date('17/09/2007', 'DD-MM-YYYY'), 46850.0, 22530.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (117.0, 'Robert', 'Stern', 'Manager', 101.0, to_date('4/2/1972', 'DD-MM-YYYY'), to_date('15/03/2006', 'DD-MM-YYYY'), 49900.0, 20555.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (135.0, 'Linda', 'Pulaski', 'Salesman', 110.0, to_date('29/08/1968', 'DD-MM-YYYY'), to_date('19/09/2007', 'DD-MM-YYYY'), 21250.0, 14500.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (142.0, 'David ', 'Henderson', 'Salesman', 110.0, to_date('2/2/1970', 'DD-MM-YYYY'), to_date('23/03/2006', 'DD-MM-YYYY'), 21700.0, 12400.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (167.0, 'Martin', 'Spenser', 'Salesman', 110.0, to_date('9/2/1971', 'DD-MM-YYYY'), to_date('28/07/2005', 'DD-MM-YYYY'), 27000.0, 16600.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (172.0, 'Smith', 'Nicholls', 'Clerk', 110.0, to_date('12/3/1965', 'DD-MM-YYYY'), to_date('26/04/2003', 'DD-MM-YYYY'), 21850.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (154.0, 'Larry', 'Adamson', 'Salesman', 110.0, to_date('2/2/1974', 'DD-MM-YYYY'), to_date('18/02/2004', 'DD-MM-YYYY'), 22250.0, 17000.0);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (179.0, 'Mathews', 'Pinka', 'Analyst Manager', 117.0, to_date('8/1/1975', 'DD-MM-YYYY'), to_date('23/04/2008', 'DD-MM-YYYY'), 35000.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (183.0, 'Sally', 'Brown', 'Clerk', 179.0, to_date('29/08/1968', 'DD-MM-YYYY'), to_date('14/07/2008', 'DD-MM-YYYY'), 21250.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (190.0, 'Christine', 'Jones', 'Analyst Manager', 117.0, to_date('13/09/1968', 'DD-MM-YYYY'), to_date('5/9/2005', 'DD-MM-YYYY'), 34000.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (199.0, 'Michael', 'Parker', 'Clerk', 190.0, to_date('7/2/1971', 'DD-MM-YYYY'), to_date('17/03/2004', 'DD-MM-YYYY'), 21600.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (200.0, 'John', 'Mehta', 'Clerk', 115.0, to_date('2/3/1975', 'DD-MM-YYYY'), to_date('12/2/2006', 'DD-MM-YYYY'), 21350.0, NULL);
+
+INSERT INTO EMPLOYEE (EMPLOYEE_NUMBER, FIRST_NAME, LAST_NAME, DESIGNATION, MGR, DATE_OF_BIRTH, HIRE_DATE, SALARY, COMMISSION) 
+VALUES (137.0, 'Bruce', 'Wong', 'Salesman', 110.0, to_date('12/12/1976', 'DD-MM-YYYY'), to_date('18/10/2005', 'DD-MM-YYYY'), 22250.0, 13000.0);

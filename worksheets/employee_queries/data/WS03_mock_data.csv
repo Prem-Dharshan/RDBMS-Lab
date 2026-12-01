@@ -1,0 +1,16 @@
+ENO,FNAME,LNAME,DESIG,MGR,DOB,HDATE,SALARY Rs.,COMM. Rs.
+101,Janson,Hass,President,,12/9/1973,12/1/2003,"87,500.00",
+110,James ,Thompson ,Manager,101,6/1/1973,25/02/2008,"52,950.00",
+115,Celia,Geyer,Manager,101,7/9/1972,17/09/2007,"46,850.00","22,530.00"
+117,Robert,Stern ,Manager,101,4/2/1972,15/03/2006,"49,900.00","20,555.00"
+135,Linda,Pulaski,Salesman,110,29/08/1968,19/09/2007,"21,250.00","14,500.00"
+142,David ,Henderson,Salesman,110,2/2/1970,23/03/2006,"21,700.00","12,400.00"
+167,Martin,Spenser ,Salesman,110,9/2/1971,28/07/2005,"27,000.00","16,600.00"
+172,Smith,Nicholls,Clerk,110,12/3/1965,26/04/2003,"21,850.00",
+154,Larry,Adamson,Salesman,110,2/2/1974,18/02/2004,"22,250.00","17,000.00"
+179,Mathews,Pinka,Analyst Manager,117,8/1/1975,23/04/2008,"35,000.00",
+183,Sally,Brown,Clerk,179,29/08/1968,14/07/2008,"21,250.00",
+190,Christine,Jones ,Analyst Manager,117,13/09/1968,5/9/2005,"34,000.00",
+199,Michael,Parker,Clerk,190,7/2/1971,17/03/2004,"21,600.00",
+200,John,Mehta,Clerk,115,2/3/1975,12/2/2006,"21,350.00",
+137,Bruce,Wong,Salesman,110,12/12/1976,18/10/2005,"22,250.00","13,000.00"
